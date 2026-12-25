@@ -1,0 +1,36 @@
+import { useTranslations } from '@intlayer/use-intl';
+import type { FC } from 'react';
+import { View } from 'react-native';
+import { useIntlayer } from 'react-native-intlayer';
+import { DemoRow } from '../../components/ui/DemoRow';
+import { Text } from '../../components/ui/Text';
+
+/**
+ * use-intl code, unchanged: `useTranslations()` and `t.rich()`. next-intl
+ * re-exports this API, so its client components read the same way.
+ */
+export const UseIntlDemo: FC<{ count: number }> = ({ count }) => {
+  const { rows } = useIntlayer('compat-card');
+  const t = useTranslations('compat-demo');
+
+  return (
+    <View>
+      <DemoRow api={rows.interpolation} call="t('greeting', { name: 'Ada' })">
+        {t('greeting', { name: 'Ada' })}
+      </DemoRow>
+      <DemoRow api={rows.plural} call="t('clicks', { count })">
+        {t('clicks', { count })}
+      </DemoRow>
+      <DemoRow
+        api={rows.richText}
+        call={
+          "t.rich('rich', {\n  bold: (chunks) => <Text>{chunks}</Text>,\n})"
+        }
+      >
+        {t.rich('rich', {
+          bold: (chunks) => <Text weight="semibold">{chunks}</Text>,
+        })}
+      </DemoRow>
+    </View>
+  );
+};

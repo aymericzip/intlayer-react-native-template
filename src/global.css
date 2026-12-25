@@ -1,9 +1,94 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/Geist-VariableFont_wght.woff2') format('woff2');
+}
+
+/*
+ * The web reads its colors from these variables, so the pre-rendered page has
+ * the right theme before JavaScript runs. Same values as `theme/colors.ts`.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #fafafa;
+  --card-hover: #f2f2f2;
+  --border: #e4e4e4;
+  --neutral: #636363;
+  --accent: #087ea4;
+  --accent-soft: rgba(8, 126, 164, 0.1);
+  --accent-border: rgba(8, 126, 164, 0.4);
+  --foreground-soft: rgba(10, 10, 10, 0.08);
+  --success: #00884b;
+  --success-soft: rgba(0, 136, 75, 0.08);
+  --warning: #b17000;
+  --warning-soft: rgba(177, 112, 0, 0.12);
+  --error: #c92f33;
+  --code-keyword: #d73a49;
+  --code-string: #032f62;
+  --code-constant: #005cc5;
+  --code-function: #6f42c1;
+  --code-comment: #6a737d;
+  --code-tag: #22863a;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #121212;
+  --card-hover: #1d1d1d;
+  --border: #232323;
+  --neutral: #a1a1a1;
+  --accent: #58c4dc;
+  --accent-soft: rgba(88, 196, 220, 0.1);
+  --accent-border: rgba(88, 196, 220, 0.4);
+  --foreground-soft: rgba(245, 245, 245, 0.1);
+  --success: #4bc680;
+  --success-soft: rgba(75, 198, 128, 0.1);
+  --warning: #eeb154;
+  --warning-soft: rgba(238, 177, 84, 0.14);
+  --error: #f3625d;
+  --code-keyword: #f97583;
+  --code-string: #9ecbff;
+  --code-constant: #79b8ff;
+  --code-function: #b392f0;
+  --code-comment: #7d8590;
+  --code-tag: #85e89d;
+}
+
+body {
+  background-color: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent-border);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Classes of `showFrom()`: a style object has no media query */
+.show-from-sm,
+.show-from-lg {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .show-from-sm {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .show-from-lg {
+    display: flex;
+  }
 }
