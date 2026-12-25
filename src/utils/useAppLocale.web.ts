@@ -1,16 +1,9 @@
 import { useGlobalSearchParams } from 'expo-router';
-import {
-  defaultLocale,
-  getLocalizedUrl,
-  type LocalesValues,
-  locales,
-} from 'intlayer';
+import { getLocalizedUrl, type LocalesValues } from 'intlayer';
 import { useState } from 'react';
 import { setLocaleInStorage } from 'react-native-intlayer';
+import { toRouteLocale } from './routeLocale';
 import type { AppLocale } from './useAppLocale';
-
-const toLocale = (value: string | undefined): LocalesValues =>
-  locales.find((locale) => locale === value) ?? defaultLocale;
 
 /**
  * Locale of the URL: `/` is English, `/fr` French. A switch rewrites the URL in
@@ -21,7 +14,7 @@ export const useAppLocale = (): AppLocale => {
   const [chosenLocale, setChosenLocale] = useState<LocalesValues>();
 
   return {
-    locale: chosenLocale ?? toLocale(routeLocale),
+    locale: chosenLocale ?? toRouteLocale(routeLocale),
     setLocale: (newLocale) => {
       const { pathname, search, hash } = window.location;
 

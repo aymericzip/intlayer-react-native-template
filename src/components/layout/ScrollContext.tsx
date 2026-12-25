@@ -12,6 +12,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   ScrollView,
+  type ScrollViewInstance,
 } from 'react-native';
 import type { FeatureCardId } from '../ui/FeatureCard';
 
@@ -37,7 +38,7 @@ export const useScroll = (): ScrollContextValue => {
 
 /** Scrolls the page and knows which card is on screen. */
 export const ScrollProvider: FC<PropsWithChildren> = ({ children }) => {
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const cardPositions = useRef(new Map<FeatureCardId, number>());
   const containerPosition = useRef(0);
   const [activeCardId, setActiveCardId] = useState<FeatureCardId>();

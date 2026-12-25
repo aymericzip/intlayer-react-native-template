@@ -44,7 +44,6 @@ export const NotFound: FC = () => {
         <Head>
           <html lang={getLocaleLang(locale)} dir={getHTMLTextDir(locale)} />
           <title>{title.value}</title>
-          <meta name="robots" content="noindex" />
         </Head>
       )}
       <Header />
