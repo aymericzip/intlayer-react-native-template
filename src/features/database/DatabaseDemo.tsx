@@ -279,7 +279,8 @@ const PostDetailView: FC<{
  * locale, `include` of related tables, an A/B test on record variants and
  * translation statuses.
  *
- * Writes and functions run on the server: see `db/seed.ts` and `db/blog/*`.
+ * Writes and functions run on the server: see `db/seed.ts` and the `*.db.ts`
+ * files next to this one.
  */
 export const DatabaseDemo: FC = () => {
   const styles = useStyles();
