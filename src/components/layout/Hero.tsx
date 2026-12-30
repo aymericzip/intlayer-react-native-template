@@ -5,6 +5,7 @@ import {
   localeMap,
 } from 'intlayer';
 import type { FC } from 'react';
+import { useTracker } from 'react-intlayer/analytics';
 import { View } from 'react-native';
 import { getIntlayer, useIntlayer, useLocale } from 'react-native-intlayer';
 import { createStyles } from '../../theme/createStyles';
@@ -152,6 +153,7 @@ export const Hero: FC<{ featureCount: number }> = ({ featureCount }) => {
   const { hero, header } = useIntlayer('showcase');
   const { locale } = useLocale();
   const { scrollToCard } = useScroll();
+  const { track } = useTracker();
 
   return (
     <View style={styles.hero}>
@@ -174,7 +176,10 @@ export const Hero: FC<{ featureCount: number }> = ({ featureCount }) => {
           </Text>
           <View style={styles.actions}>
             <PressableBox
-              onPress={() => scrollToCard('locale')}
+              onPress={() => {
+                track('features_browse_click');
+                scrollToCard('locale');
+              }}
               style={[styles.action, styles.primaryAction]}
               hoverStyle={styles.primaryActionHover}
             >
